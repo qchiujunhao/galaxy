@@ -542,7 +542,10 @@ class TestToolsApi(ApiTestCase, TestsTools):
             response.raise_for_status()
             input_param = next(i for i in response.json()["inputs"] if i["name"] == "input1")
             assert input_param["optional"] is False
-            assert input_param["default_location"].endswith("/test-data/1.bed")
+            assert (
+                input_param["default_location"]
+                == "base64://Y2hyMQkxNDc5NjIxOTIJMTQ3OTYyNTgwCUNDRFM5ODkuMV9jZHNfMF8wX2NocjFfMTQ3OTYyMTkzX3IJMAktCg=="
+            )
 
     @skip_without_tool("cat1")
     def test_build_data_options_limit_clamped(self):
